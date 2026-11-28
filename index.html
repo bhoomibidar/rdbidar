@@ -11,9 +11,6 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
 
-    <!-- SECURITY: Disable browser's save password/autofill to reduce inspection -->
-    <input type="text" style="display:none">
-    <input type="password" style="display:none">
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;700&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
@@ -26,7 +23,7 @@
             -moz-user-select: none;
             -ms-user-select: none;
             user-select: none;
-            overflow: hidden;
+            overflow: auto;
         }
         input, textarea, [contenteditable="true"] {
             -webkit-user-select: text;
@@ -75,330 +72,6 @@
         }
         ul {
             list-style: none;
-        }
-
-        /* ========== PASSWORD MODAL OVERLAY (PROFESSIONAL TABBED DESIGN) ========== */
-        #passwordOverlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(15, 23, 42, 0.97);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 99999;
-            backdrop-filter: blur(10px);
-            overflow-y: auto;
-            padding: 20px;
-        }
-
-        .login-container {
-            display: flex;
-            max-width: 1200px;
-            width: 100%;
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
-            overflow: hidden;
-            animation: fadeInUp 0.5s ease;
-            min-height: 650px;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Left Side: Information Panel with Tabs */
-        .login-info-panel {
-            flex: 1.3;
-            background: linear-gradient(135deg, #4a002a 0%, #7b0046 60%, #a0165d 100%);
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .info-header {
-            text-align: center;
-            padding: 30px 30px 20px;
-            border-bottom: 1px solid rgba(255, 213, 74, 0.25);
-        }
-
-        .info-header .login-logo {
-            width: 90px;
-            height: 90px;
-            object-fit: contain;
-            margin-bottom: 12px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 6px;
-            border: 2px solid var(--brand-gold);
-        }
-
-        .info-header h2 {
-            font-size: 1.25rem;
-            color: var(--brand-gold);
-            letter-spacing: 1.5px;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-            font-weight: 800;
-        }
-
-        .info-header h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-
-        .info-header p {
-            font-size: 0.78rem;
-            color: #cbd5e1;
-            line-height: 1.4;
-        }
-
-        /* Tab Navigation */
-        .info-tabs {
-            display: flex;
-            background: rgba(0, 0, 0, 0.2);
-            border-bottom: 1px solid rgba(255, 213, 74, 0.2);
-        }
-
-        .info-tab {
-            flex: 1;
-            padding: 14px 10px;
-            text-align: center;
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #cbd5e1;
-            transition: all 0.3s ease;
-            border-bottom: 3px solid transparent;
-            letter-spacing: 0.3px;
-        }
-
-        .info-tab:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .info-tab.active {
-            color: var(--brand-gold);
-            border-bottom-color: var(--brand-gold);
-            background: rgba(255, 213, 74, 0.08);
-        }
-
-        .info-tab i {
-            display: block;
-            font-size: 1.1rem;
-            margin-bottom: 4px;
-        }
-
-        /* Tab Content Area */
-        .tab-content-wrapper {
-            flex: 1;
-            overflow-y: auto;
-            padding: 25px 30px;
-        }
-
-        .tab-content-wrapper::-webkit-scrollbar {
-            width: 5px;
-        }
-        .tab-content-wrapper::-webkit-scrollbar-thumb {
-            background: rgba(255, 213, 74, 0.4);
-            border-radius: 3px;
-        }
-
-        .tab-pane {
-            display: none;
-            animation: fadeInTab 0.4s ease;
-        }
-
-        .tab-pane.active {
-            display: block;
-        }
-
-        @keyframes fadeInTab {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .tab-pane h4 {
-            font-size: 0.9rem;
-            color: var(--brand-gold);
-            margin-bottom: 12px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .tab-pane h4 i {
-            font-size: 1rem;
-        }
-
-        .tab-pane p {
-            font-size: 0.8rem;
-            color: #cbd5e1;
-            line-height: 1.65;
-            margin-bottom: 12px;
-        }
-
-        .tab-pane ul {
-            padding-left: 0;
-            margin-bottom: 12px;
-        }
-
-        .tab-pane ul li {
-            font-size: 0.78rem;
-            color: #cbd5e1;
-            line-height: 1.5;
-            padding: 4px 0 4px 20px;
-            position: relative;
-        }
-
-        .tab-pane ul li::before {
-            content: "\F285";
-            font-family: "bootstrap-icons";
-            position: absolute;
-            left: 0;
-            color: var(--brand-gold);
-            font-size: 0.65rem;
-            line-height: 1.9;
-        }
-
-        .officer-item {
-            background: rgba(255, 255, 255, 0.07);
-            border-left: 3px solid var(--brand-gold);
-            padding: 12px 15px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            transition: background 0.3s ease;
-        }
-
-        .officer-item:hover {
-            background: rgba(255, 255, 255, 0.13);
-        }
-
-        .officer-item h5 {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 4px;
-        }
-
-        .officer-item h5 i {
-            color: var(--brand-gold);
-            font-size: 0.95rem;
-        }
-
-        .officer-item p {
-            font-size: 0.73rem;
-            color: #cbd5e1;
-            line-height: 1.45;
-            padding-left: 24px;
-            margin-bottom: 0;
-        }
-
-        /* Right Side: Login Form Panel */
-        .login-form-panel {
-            flex: 0.7;
-            padding: 50px 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background: #fff;
-            position: relative;
-        }
-
-        .login-form-panel .lock-icon {
-            font-size: 3.5rem;
-            color: var(--brand-magenta);
-            margin-bottom: 10px;
-            display: block;
-            text-align: center;
-        }
-
-        .login-form-panel h3 {
-            color: var(--brand-magenta);
-            margin-bottom: 8px;
-            font-size: 1.4rem;
-            font-weight: 800;
-            text-align: center;
-        }
-
-        .login-form-panel .sub-text {
-            font-size: 0.82rem;
-            color: #64748b;
-            margin-bottom: 25px;
-            line-height: 1.5;
-            text-align: center;
-        }
-
-        .login-form-panel input[type="password"] {
-            width: 100%;
-            padding: 14px 18px;
-            margin-bottom: 16px;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
-            outline: none;
-            font-size: 1rem;
-            text-align: center;
-            transition: border-color 0.3s;
-            font-weight: 600;
-            letter-spacing: 2px;
-        }
-
-        .login-form-panel input[type="password"]:focus {
-            border-color: var(--brand-magenta);
-            box-shadow: 0 0 0 4px rgba(123, 0, 70, 0.1);
-        }
-
-        .login-form-panel button {
-            background: linear-gradient(135deg, var(--brand-magenta), var(--brand-magenta-light));
-            color: #ffffff;
-            border: none;
-            padding: 14px 24px;
-            border-radius: 10px;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            transition: 0.3s;
-            font-size: 1rem;
-            letter-spacing: 0.5px;
-        }
-
-        .login-form-panel button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(123, 0, 70, 0.35);
-        }
-
-        .login-form-panel button:active {
-            transform: scale(0.97);
-        }
-
-        .error-msg {
-            color: #dc2626;
-            font-size: 0.8rem;
-            margin-top: 12px;
-            display: none;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        .login-form-panel .hint-text {
-            font-size: 0.7rem;
-            color: #94a3b8;
-            margin-top: 20px;
-            border-top: 1px solid #f1f5f9;
-            padding-top: 14px;
-            text-align: center;
         }
 
         /* ========== OFFICIAL BANNER HEADER (COMPACTED) ========== */
@@ -650,7 +323,7 @@
             display: flex;
             justify-content: center;
             padding: 0 10px;
-            overflow-x: auto;
+            overflow: visible;
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
@@ -660,6 +333,7 @@
             flex-wrap: nowrap;
             justify-content: center;
             align-items: center;
+            flex-wrap: wrap;
             white-space: nowrap;
         }
         .nav-menu>li { position: relative; }
@@ -1175,23 +849,7 @@
             .emblem-badge { width: 75px; height: 75px; }
             .emblem-badge .emblem { width: 55px; height: 55px; }
 
-            /* Login Responsive */
-            .login-container {
-                flex-direction: column;
-                max-height: 95vh;
-                overflow-y: auto;
-            }
-            .login-info-panel {
-                max-height: none;
-                order: 2;
-            }
-            .login-form-panel {
-                padding: 30px 20px;
-                order: 1;
-            }
-            .tab-content-wrapper {
-                padding: 20px;
-            }
+
         }
         @media (max-width: 600px) {
             .links-grid { grid-template-columns: 1fr; }
@@ -1225,9 +883,6 @@
             .gov-photo { width: 55px; height: 55px; }
             .profile-name { font-size: 0.8rem; }
             .profile-desig { font-size: 0.65rem; }
-            .info-tabs { flex-direction: column; }
-            .info-tab { padding: 8px; }
-            .info-tab i { display: inline-block; margin-right: 5px; margin-bottom: 0; }
         }
 
         /* Professional Marquee Styling */
@@ -1293,148 +948,12 @@
             100% { transform: translate3d(-100%, 0, 0); }
         }
         .news-ticker-container:hover .ticker-move { animation-play-state: paused; }
+        .card h4 { padding: 9px 12px; font-size: .78rem; color: var(--brand-magenta); background: #f8fafc; }
+        .card hr { border: 0; border-top: 1px solid #e2e8f0; }
+        .has-dropdown:focus-within .dropdown { display: block; }
     </style>
 </head>
 <body id="mainBody">
-
-    <!-- ========== PASSWORD ACCESS MODAL (PROFESSIONAL TABBED DESIGN) ========== -->
-    <div id="passwordOverlay">
-        <div class="login-container">
-            <!-- Left Side: Information Panel with Tabs -->
-            <div class="login-info-panel">
-                <div class="info-header">
-                    <img src="assets/img/goklogo.png" alt="Government of Karnataka Emblem" class="login-logo">
-                    <h2>Government of Karnataka</h2>
-                    <h3>Revenue Department, Bidar</h3>
-                    <p>District Administration & Land Governance</p>
-                </div>
-
-                <!-- Tab Navigation -->
-                <div class="info-tabs">
-                    <div class="info-tab active" onclick="switchTab(event, 'tab-district')">
-                        <i class="bi bi-geo-alt-fill"></i>
-                        About District
-                    </div>
-                    <div class="info-tab" onclick="switchTab(event, 'tab-department')">
-                        <i class="bi bi-building"></i>
-                        Department
-                    </div>
-                    <div class="info-tab" onclick="switchTab(event, 'tab-officers')">
-                        <i class="bi bi-people-fill"></i>
-                        Officers
-                    </div>
-                </div>
-
-                <!-- Tab Content Area -->
-                <div class="tab-content-wrapper">
-
-                    <!-- Tab 1: About District -->
-                    <div id="tab-district" class="tab-pane active">
-                        <h4><i class="bi bi-info-circle-fill"></i> Bidar District Profile</h4>
-                        <p>Bidar is the northernmost district of Karnataka, known as the "Pulse Bowl of Karnataka." Located in the northeast of the state, it shares its borders with Maharashtra and Telangana. The district spans a geographical area of approximately 5,448 sq. km, with its administrative headquarters in Bidar City.</p>
-                        <p>The district is divided into <strong>2 revenue sub-divisions</strong> (Bidar and Basavakalyan) and comprises <strong>8 taluks</strong>, <strong>635 villages</strong>, and 5 Hoblis. Bidar is predominantly an agricultural district with a rich cultural heritage, famous for its Bidriware handicrafts.</p>
-                        <h4><i class="bi bi-diagram-3"></i> Administrative Setup</h4>
-                        <ul>
-                            <li><strong>Sub-Division 1 (Bidar):</strong> Bidar, Aurad, Kamalnagar</li>
-                            <li><strong>Sub-Division 2 (Basavakalyan):</strong> Basavakalyan, Hulsur, Humnabad, Chitaguppa, Bhalki</li>
-                            <li><strong>Total Taluks:</strong> 8</li>
-                            <li><strong>Total Villages:</strong> 635</li>
-                            <li><strong>Revenue Circles:</strong> Headed by Revenue Inspectors</li>
-                            <li><strong>Village Level:</strong> Village Accountants (VAOs)</li>
-                        </ul>
-                    </div>
-
-                    <!-- Tab 2: Department Information -->
-                    <div id="tab-department" class="tab-pane">
-                        <h4><i class="bi bi-building"></i> Revenue Department Overview</h4>
-                        <p>The Revenue Department is the backbone of district administration in Karnataka. It is responsible for land administration, maintenance of land records, assessment and collection of land revenue, and collection of other public dues. The department also handles law and order, disaster management, and implementation of various social welfare schemes at the district level.</p>
-                        <h4><i class="bi bi-list-check"></i> Key Functions & Responsibilities</h4>
-                        <ul>
-                            <li>Maintenance and updating of Record of Rights (RTC/Pahani)</li>
-                            <li>Registration of mutations and transfer of land ownership</li>
-                            <li>Land acquisition for public purposes</li>
-                            <li>Conversion of agricultural land to non-agricultural purposes</li>
-                            <li>Collection of land revenue and other government dues</li>
-                            <li>Grant of government land and regularization of unauthorized occupation</li>
-                            <li>Implementation of land reforms and tenancy laws</li>
-                            <li>Disaster management and relief operations</li>
-                            <li>Issuance of various certificates and licenses</li>
-                            <li>Conduct of elections and electoral roll management</li>
-                        </ul>
-                        <h4><i class="bi bi-laptop"></i> Digital Initiatives</h4>
-                        <ul>
-                            <li><strong>Bhoomi:</strong> Online land records management system</li>
-                            <li><strong>Mojini:</strong> Survey and land measurement portal</li>
-                            <li><strong>Kaveri:</strong> Online property registration system</li>
-                            <li><strong>E-Swathu:</strong> Digital property tax management</li>
-                            <li><strong>Bhu-Suraksha:</strong> Land records digitization project</li>
-                        </ul>
-                    </div>
-
-                    <!-- Tab 3: Administrative Officers -->
-                    <div id="tab-officers" class="tab-pane">
-                        <h4><i class="bi bi-people-fill"></i> Administrative Hierarchy & Duties</h4>
-
-                        <div class="officer-item">
-                            <h5><i class="bi bi-person-badge"></i> Deputy Commissioner (DC)</h5>
-                            <p>Head of the district administration. Overall in-charge of revenue, law & order, and development. Exercises magisterial powers and acts as the chief coordinator for all government departments in the district.</p>
-                        </div>
-
-                        <div class="officer-item">
-                            <h5><i class="bi bi-person-badge-fill"></i> Additional Deputy Commissioner (ADC)</h5>
-                            <p>Assists the DC in administrative duties, monitoring key revenue programs and schemes. Handles specific portfolios as assigned by the DC and acts as the appellate authority for certain revenue matters.</p>
-                        </div>
-
-                        <div class="officer-item">
-                            <h5><i class="bi bi-person-vcard"></i> Assistant Commissioner (AC)</h5>
-                            <p>Oversees sub-divisional revenue matters, land acquisition, and coordination with taluk offices. Acts as Sub-Divisional Magistrate (SDM) and is the first appellate authority for revenue matters handled by subordinate officers. Also serves as Electoral Registration Officer and Returning Officer.</p>
-                        </div>
-
-                        <div class="officer-item">
-                            <h5><i class="bi bi-person-workspace"></i> Tahsildar</h5>
-                            <p>Taluk-level administrative head responsible for land records, mutations, and local revenue collection. Supervises Revenue Inspectors and Village Accountants. Also functions as Taluk Magistrate and handles law and order at the taluk level.</p>
-                        </div>
-
-                        <div class="officer-item">
-                            <h5><i class="bi bi-person-plus"></i> Consultants</h5>
-                            <p>Technical experts providing support for e-governance initiatives, data analysis, project management, and special revenue department projects. Assist in implementation of digital transformation programs.</p>
-                        </div>
-
-                        <div class="officer-item">
-                            <h5><i class="bi bi-person-check"></i> Grade 2 Tahsildar</h5>
-                            <p>Supports the Tahsildar in daily operations, verification of documents, and field inspections. Handles specific case files and assists in revenue collection and land record maintenance.</p>
-                        </div>
-
-                        <div class="officer-item">
-                            <h5><i class="bi bi-person-gear"></i> Deputy Tahsildar (DT)</h5>
-                            <p>Assists the Tahsildar in field-level revenue administration and case management. Responsible for conducting field inspections, verifying land records, and handling public grievances related to land matters.</p>
-                        </div>
-
-                        <div class="officer-item">
-                            <h5><i class="bi bi-person-lines-fill"></i> Revenue Inspector (RI)</h5>
-                            <p>Responsible for field-level revenue administration, survey work, and reporting to the Tahsildar. Each RI is in charge of a Revenue Circle comprising multiple villages. Maintains land records and collects land revenue at the circle level.</p>
-                        </div>
-
-                        <div class="officer-item">
-                            <h5><i class="bi bi-person"></i> Village Administrative Officer (VAO)</h5>
-                            <p>Village-level revenue official handling basic land records, local revenue collection, and issuance of various certificates. Acts as the primary point of contact for citizens at the village level for revenue-related matters.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Side: Login Form -->
-            <div class="login-form-panel">
-                <span class="lock-icon"><i class="bi bi-shield-lock-fill"></i></span>
-                <h3>Restricted Access</h3>
-                <p class="sub-text">This is a secured portal for Revenue Department officials. Please enter the administrative password to continue.</p>
-                <input type="password" id="sitePasswordInput" placeholder="Enter Password" onkeypress="handleKeyPress(event)" autofocus>
-                <button onclick="checkSitePassword()"><i class="bi bi-key-fill"></i> &nbsp;Access Portal</button>
-                <div id="passwordError" class="error-msg"><i class="bi bi-exclamation-triangle-fill"></i> Incorrect password. Please try again.</div>
-                <div class="hint-text">🔒 Authorized personnel only</div>
-            </div>
-        </div>
-    </div>
 
     <!-- HEADER (COMPACTED) -->
     <header class="official-header">
@@ -1503,6 +1022,8 @@
                         <li><a href="javascript:void(0)" onclick="scrollToCard('Sub-Register')" data-en="Sub Register" data-kn="ಸಬ್ ರಿಜಿಸ್ಟರ್">Sub Register</a></li>
                         <li><a href="javascript:void(0)" onclick="scrollToCard('Record-Room')" data-en="Record Room" data-kn="ರೆಕಾರ್ಡ್ ಕೊಠಡಿ">Record Room</a></li>
                         <li><a href="javascript:void(0)" onclick="scrollToCard('Parihara')" data-en="Parihara" data-kn="ಪರಿಹಾರ">Parihara</a></li>
+                        <li><a href="javascript:void(0)" onclick="scrollToCard('Niveshane-Sainik-Samman')" data-en="Niveshane and Sainik Samman" data-kn="ನಿವೇಶನ ಮತ್ತು ಸೈನಿಕ ಸಮ್ಮಾನ್">Niveshane and Sainik Samman</a></li>
+                        <li><a href="javascript:void(0)" onclick="scrollToCard('Niveshane-Training')" data-en="Niveshane Training &amp; User Manual" data-kn="ನಿವೇಶನ ತರಬೇತಿ ಮತ್ತು ಕೈಪಿಡಿ">Niveshane Training &amp; User Manual</a></li>
                         <li><a href="javascript:void(0)" onclick="scrollToCard('Hakku-Patra')" data-en="Hakku Patra" data-kn="ಹಕ್ಕು ಪತ್ರ">Hakku Patra</a></li>
                         <li><a href="javascript:void(0)" onclick="scrollToCard('Aadhar-Seeding-RTC')" data-en="Aadhar Seeding & E-Pouthi" data-kn="ಆಧಾರ ಸೀಡಿಂಗ್ ಮತ್ತು ಇ-ಪೌತಿ">Aadhar Seeding & E-Pouthi</a></li>
                         <li><a href="javascript:void(0)" onclick="scrollToCard('Bagair-Hukum-Rejection')" data-en="Bagair Hukum Rejection" data-kn="ಬಗೈರ್ ಹುಕುಂ ನಿರಾಕರಣೆ">Bagair Hukum Rejection</a></li>
@@ -1828,15 +1349,37 @@
             </div>
 
             <!-- ===== NIVESHANE AND SAINIK SAMMAN ===== -->
-            <div class="card" id="Niveshane-Sainik-Samman">
-                <h3><i class="bi bi-house-heart"></i> <span data-en="Niveshane and Sainik Samman" data-kn="ನಿವೇಶನ ಮತ್ತು ಸೈನಿಕ ಸಮ್ಮಾನ್">Niveshane and Sainik Samman</span></h3>
-                <ul>
-                    <li><a href="https://rdservices.karnataka.gov.in/service160/" target="_blank">VAO</a></li>
-                    <li><a href="https://rdservices.karnataka.gov.in/service163/" target="_blank">Niveshane Report</a></li>
-                    <li><a href="https://www.youtube.com/watch?v=sIHbaxUZB90&feature=youtu.be" target="_blank">Demo Video</a></li>
-                    <li><a href="https://drive.google.com/file/d/1F7J_4fklO4QAJlnh5MnRAscGrI-CBdet/view" target="_blank">User Manual</a></li>
-                </ul>
-            </div>
+      <div class="card" id="Niveshane-Sainik-Samman">
+    <h3><i class="bi bi-house-heart"></i> <span data-en="Niveshane &amp; Sainik Samman – Login" data-kn="ನಿವೇಶನ ಮತ್ತು ಸೈನಿಕ ಸಮ್ಮಾನ್ – ಲಾಗಿನ್">Niveshane &amp; Sainik Samman – Login</span></h3>
+    <ul>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Login/MarkBoundaryLogin" target="_blank" rel="noopener noreferrer">VAO Login</a></li>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Ri/RiLogin" target="_blank" rel="noopener noreferrer">RI Login</a></li>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Surveyor/SurveyorLogin" target="_blank" rel="noopener noreferrer">Taluk Surveyor Login</a></li>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Supervisor/SupervisorLogin" target="_blank" rel="noopener noreferrer">Survey Supervisor Login</a></li>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Adlr/AdlrLogin" target="_blank" rel="noopener noreferrer">ADLR Login</a></li>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Shirastedar/ShirastedarLogin" target="_blank" rel="noopener noreferrer">Shirastedar Login</a></li>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Tahsildar/TahsildarLogin" target="_blank" rel="noopener noreferrer">Tahsildar Login</a></li>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Ac/AcLogin" target="_blank" rel="noopener noreferrer">AC Login</a></li>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Dccw/DccwLogin" target="_blank" rel="noopener noreferrer">DCCW Login</a></li>
+        <li><a href="https://rdservices.karnataka.gov.in/service160/Dc/DcLogin" target="_blank" rel="noopener noreferrer">DC Login</a></li>
+    </ul>
+</div>
+
+            <div class="card" id="Niveshane-Training">
+    <h3><i class="bi bi-youtube"></i> <span data-en="Niveshane – Training &amp; User Manual" data-kn="ನಿವೇಶನ – ತರಬೇತಿ ಮತ್ತು ಬಳಕೆದಾರ ಕೈಪಿಡಿ">Niveshane – Training &amp; User Manual</span></h3>
+    <ul>
+        <li><a href="https://youtu.be/B5QD4wDvn6A" target="_blank" rel="noopener noreferrer">VAO – Land Marking Demo</a></li>
+        <li><a href="https://youtu.be/sIHbaxUZB90" target="_blank" rel="noopener noreferrer">VAO – Detailed Training</a></li>
+        <li><a href="https://youtu.be/7zocft9Ww6w" target="_blank" rel="noopener noreferrer">RI &amp; Surveyor – Part 1</a></li>
+        <li><a href="https://youtu.be/QqdhP2Eunuo" target="_blank" rel="noopener noreferrer">Taluk Surveyor – Part 2</a></li>
+        <li><a href="https://youtu.be/P63YVXStff4" target="_blank" rel="noopener noreferrer">Survey Supervisor</a></li>
+        <li><a href="https://youtu.be/nlq4RxGPSQc" target="_blank" rel="noopener noreferrer">ADLR &amp; Shirastedar</a></li>
+        <li><a href="https://www.youtube.com/watch?v=bO0U5pGqU8s" target="_blank" rel="noopener noreferrer">Tahsildar Module</a></li>
+        <li><a href="https://www.youtube.com/watch?v=M_SwsrWBLck" target="_blank" rel="noopener noreferrer">AC Module</a></li>
+        <li><a href="https://youtu.be/spTQyU8nmZQ" target="_blank" rel="noopener noreferrer">DCCW &amp; DC Module</a></li>
+        <li><a href="https://drive.google.com/file/d/1F7J_4fklO4QAJlnh5MnRAscGrI-CBdet/view?usp=sharing" target="_blank" rel="noopener noreferrer">Bhoo Guarantee User Manual</a></li>
+    </ul>
+</div>
 
             <!-- ===== NEW CARD: HAKKU PATRA ===== -->
             <div class="card card-new" id="Hakku-Patra">
@@ -1890,72 +1433,6 @@
     </footer>
 
     <script>
-        // ========== TAB SWITCHING LOGIC ==========
-        function switchTab(event, tabId) {
-            // Remove active class from all tabs and panes
-            document.querySelectorAll('.info-tab').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
-
-            // Add active class to clicked tab and corresponding pane
-            event.currentTarget.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
-        }
-
-        // ========== PASSWORD VERIFICATION LOGIC ==========
-        const CORRECT_PASSWORD = "bidaradmin"; // Change your password here
-
-        function checkSitePassword() {
-            const inputPass = document.getElementById("sitePasswordInput").value;
-            const errorMsg = document.getElementById("passwordError");
-            const overlay = document.getElementById("passwordOverlay");
-
-            if (inputPass === CORRECT_PASSWORD) {
-                overlay.style.display = "none";
-                document.body.style.overflow = "auto"; // Re-enable scrolling
-                // Focus on the search input after login
-                setTimeout(function() {
-                    const searchInput = document.getElementById("siteSearch");
-                    if (searchInput) searchInput.focus();
-                }, 300);
-            } else {
-                errorMsg.style.display = "block";
-                document.getElementById("sitePasswordInput").value = "";
-                document.getElementById("sitePasswordInput").focus();
-                // Shake animation
-                const box = document.querySelector('.login-form-panel');
-                box.style.animation = 'none';
-                setTimeout(() => {
-                    box.style.animation = 'shake 0.4s ease';
-                }, 10);
-            }
-        }
-
-        function handleKeyPress(event) {
-            if (event.key === "Enter") {
-                checkSitePassword();
-            }
-        }
-
-        // Add shake animation dynamically
-        const styleSheet = document.createElement("style");
-        styleSheet.textContent = `
-                    @keyframes shake {
-                        0%, 100% { transform: translateX(0); }
-                        20% { transform: translateX(-12px); }
-                        40% { transform: translateX(12px); }
-                        60% { transform: translateX(-8px); }
-                        80% { transform: translateX(8px); }
-                    }
-                `;
-        document.head.appendChild(styleSheet);
-
-        // Lock scrolling until authenticated
-        document.addEventListener("DOMContentLoaded", function() {
-            document.body.style.overflow = "hidden";
-            // Focus on password input
-            document.getElementById("sitePasswordInput").focus();
-        });
-
         // ========== ADVANCED SECURITY: Prevent right-click, view-source, devtools ==========
         document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
         document.addEventListener('keydown', function(e) {
@@ -2040,8 +1517,14 @@
             });
         }
 
-        function scrollToCard(id) { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.offsetTop -
-                    120, behavior: 'smooth' }); }
+        function scrollToCard(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            document.getElementById('siteSearch').value = '';
+            filterServices();
+            const nav = document.querySelector('.main-nav');
+            window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 15), behavior: 'smooth'});
+        }
         const goTopBtn = document.getElementById("goTopBtn");
         window.onscroll = () => { goTopBtn.style.display = (document.documentElement.scrollTop > 300) ? "block" :
             "none"; };
@@ -2091,10 +1574,6 @@
                     .style.borderTopColor = 'var(--brand-magenta-light)'; });
             card.addEventListener('mouseleave', function() { this.style.borderTopColor = 'var(--brand-magenta)'; }); });
 
-        // Disable console logging for production
-        if (typeof window.console !== "undefined") { window.console.log = function() {};
-            window.console.warn = function() {};
-            window.console.error = function() {}; }
     </script>
 </body>
 </html>
