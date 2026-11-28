@@ -951,7 +951,75 @@
         .card h4 { padding: 9px 12px; font-size: .78rem; color: var(--brand-magenta); background: #f8fafc; }
         .card hr { border: 0; border-top: 1px solid #e2e8f0; }
         .has-dropdown:focus-within .dropdown { display: block; }
-    </style>
+    
+/* Modern district service portal */
+:root{--brand-magenta:#163b60;--brand-magenta-light:#087e8b;--brand-blue:#163b60;--brand-gold:#8ce0d8;--bg-light:#f1f5f9;--text-main:#24364a;--container-xl:1500px}
+body{background:#f1f5f9;overflow:auto;user-select:auto;-webkit-user-select:auto;font-size:15px}
+.official-header{background:#102c4c;padding:24px 4%;border-bottom:3px solid #28a99e;box-shadow:none;grid-template-columns:1fr 2.5fr 1fr}
+.official-header::before,.emblem-badge::after,.title-divider{display:none}
+.emblem-badge{animation:none;box-shadow:none;border:2px solid #dce9ef;width:70px;height:70px;background:white}
+.emblem-badge .emblem{width:54px;height:54px}.header-center h1{font-family:Inter,sans-serif;background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:none;font-size:clamp(1.25rem,2.2vw,1.9rem);margin:6px 0}
+.header-center h2,.header-center h3{color:#c8e2ec;text-shadow:none}.gov-photo{border:2px solid #a8d4dc;box-shadow:none}.stat-pill{background:#234564;color:#fff;box-shadow:none;border-radius:6px;padding:5px 10px}.stat-pill i{color:#8ce0d8}
+.main-nav{background:#193e63;border:0;box-shadow:0 2px 8px #102c4c22}.nav-inner{overflow:visible}.nav-menu{flex-wrap:wrap;white-space:normal}.nav-menu>li>a,.nav-menu>li>button{font-size:.79rem;text-transform:none;padding:13px 12px}.dropdown{border-top:3px solid #087e8b}.dropdown li a:hover{background:#e8f5f5;color:#086b75}
+.news-ticker-container{border-bottom:1px solid #dce5ed;box-shadow:none}.ticker-label{background:#087e8b;color:white;clip-path:none}.ticker-new-pill{background:#fff;color:#087e8b}
+.hero-section{margin:0 auto 20px}.hero-slider{height:170px;border-radius:12px;box-shadow:none}.hero-caption{bottom:12px;left:12px;background:#102c4ce8;border-left:3px solid #8ce0d8;padding:12px 16px}.announcement-container{margin:14px auto}.announcement-box{border-radius:10px;box-shadow:none}
+.main-content{padding:0 24px 48px}.grid-header{background:#fff;padding:20px;border:1px solid #dce5ed;border-radius:12px;margin-bottom:18px;flex-wrap:wrap}.grid-header h2{font-size:1.35rem!important;text-transform:none;letter-spacing:0}.grid-header h2::before{background:#087e8b}.directory-subtitle{font-size:.85rem;color:#64748b;margin:5px 0 0 14px}.search-bar{width:min(100%,360px)}.search-bar input{border-radius:8px;padding:12px 38px 12px 14px;font-size:.9rem;background:#f8fafc}.search-bar i{top:13px}
+.links-grid{grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px;align-items:start}.card,.card.card-new{border:1px solid #dce5ed;border-top:3px solid #087e8b;border-radius:12px;box-shadow:0 2px 6px #102c4c08;min-height:0;overflow:hidden}.card:hover{transform:none;box-shadow:0 5px 18px #102c4c12}.card h3,.card.card-new h3{background:#fff;color:#163b60;border-bottom:1px solid #e5edf3;text-transform:none;letter-spacing:0;font-size:.94rem;min-height:65px;padding:13px 14px;gap:10px}.card h3 i{background:#e6f3f4;color:#087e8b;border-radius:8px;padding:9px;font-size:1.1rem}.card ul{padding:7px 14px 12px;gap:0}.card ul li{font-size:.85rem;line-height:1.45;padding:7px 0;border-bottom:1px solid #edf2f6;gap:8px}.card ul li::before{content:'›';font-family:inherit;font-size:1rem;color:#087e8b;line-height:1.2}.card ul li a{flex:1;overflow-wrap:anywhere}.card ul li a:hover{color:#087e8b}.card h4{background:#eef6f7;color:#163b60}.card:target{outline:2px solid #087e8b}.gov-footer{background:#102c4c;border-top:3px solid #087e8b}.footer-brand h3,.footer-links h4{color:#d7e9f2}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #28a99e;outline-offset:3px}
+@media(max-width:900px){.official-header{grid-template-columns:1fr}.nav-menu{justify-content:center}.dropdown{position:fixed;top:auto;left:5%;right:5%;max-height:60vh}.hero-slider{height:150px}.main-content{padding:0 16px 40px}}
+@media(max-width:600px){.links-grid{grid-template-columns:1fr}.grid-header{padding:14px}.hero-section{display:none}.nav-menu>li>a,.nav-menu>li>button{padding:9px 8px;font-size:.75rem}.card h3{min-height:54px}.lang-container{position:static}.profile-side{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Government portal visual theme */
+:root{--brand-magenta:#003366;--brand-magenta-light:#174f82;--brand-blue:#003366;--brand-gold:#f5b65d;--bg-light:#f4f4f4;--text-main:#202a35;--text-muted:#52606d}
+body{background:#f4f4f4;font-family:Arial,'Noto Sans Kannada',sans-serif;color:#202a35}
+.official-header{background:#fff;color:#172b40;padding:20px 4%;border-top:4px solid #e58b25;border-bottom:4px solid #24733b;box-shadow:none}
+.profile-side,.profile-side.right{color:#172b40}.profile-name{font-size:.95rem}.profile-desig{font-size:.8rem;color:#52606d}.gov-photo{border:1px solid #c9d1d9;border-radius:4px;width:76px;height:86px;box-shadow:none}
+.emblem-badge{border:0;border-radius:0;width:76px;height:76px}.emblem-badge .emblem{width:70px;height:70px;border-radius:0;filter:none}.header-center h1{font-family:Arial,'Noto Sans Kannada',sans-serif;color:#003366;-webkit-text-fill-color:#003366;font-size:clamp(1.3rem,2.4vw,2rem)}.header-center h2,.header-center h3{color:#374151;letter-spacing:.6px}.stat-pill{background:#f1f3f5;color:#003366;border:1px solid #d6dce2;border-radius:2px}.stat-pill i{color:#003366}.lang-container{color:#003366}.lang-toggle{background:#e4e9ee;border-color:#003366}.toggle-knob{background:#003366}
+.main-nav{background:#003366;box-shadow:none;border-bottom:1px solid #00274d}.nav-menu>li>a,.nav-menu>li>button{font-size:.83rem;font-weight:600;padding:14px 12px}.nav-menu>li>a:hover,.nav-menu>li>button:hover{background:#174f82;color:white;border-bottom-color:#f5b65d}.dropdown{border-radius:0;border-top:3px solid #e58b25}.dropdown li a:hover{background:#edf3f9;color:#003366}
+.news-ticker-container{border-bottom:1px solid #d2d8df}.ticker-label{background:#003366;color:#fff}.ticker-new-pill{background:#e58b25;color:#172b40;animation:none}.ticker-item{color:#003366}.announcement-box{border-radius:2px;border-left-color:#e58b25}.ann-label{border-radius:2px;background:#003366}.hero-slider{border-radius:2px;height:155px}.hero-caption{background:#003366ed;border-left:4px solid #e58b25;border-radius:0;backdrop-filter:none}
+.grid-header{border-radius:2px;border:1px solid #cfd6dd;border-bottom:3px solid #003366;padding:17px 20px}.grid-header h2::before{background:#e58b25;border-radius:0}.directory-subtitle{color:#52606d}.search-bar input{border-radius:2px;background:white;border-color:#aab7c4}.search-bar input:focus{border-color:#003366;box-shadow:none}
+.links-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card,.card.card-new{border:1px solid #cbd3dc;border-top:1px solid #cbd3dc;border-radius:3px;box-shadow:none;background:#fff}.card:hover{box-shadow:0 2px 8px #00336615}.card h3,.card.card-new h3{background:#e9eff6;color:#003366;border-bottom:2px solid #003366;min-height:58px;font-size:.95rem;padding:12px;line-height:1.35}.card h3 i{background:transparent;color:#003366;padding:0;border-radius:0;font-size:1.2rem}.card ul{padding:6px 13px 10px}.card ul li{font-size:.88rem;padding:7px 0;border-bottom:1px solid #e4e8ed}.card ul li::before{color:#003366}.card ul li a{color:#23374d}.card ul li a:hover{color:#003366;text-decoration:underline}.card h4{background:#edf2f7;color:#003366}.card:target{outline:2px solid #003366}.gov-footer{background:#003366;border-top:4px solid #e58b25}.footer-brand h3,.footer-links h4{color:#fff}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b36b13;outline-offset:2px}
+*,*::before,*::after{animation:none!important}.ticker-move{animation:ticker-scroll 40s linear infinite!important}.news-ticker-container:hover .ticker-move{animation-play-state:paused!important}
+@media(max-width:1100px){.links-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.official-header{grid-template-columns:1fr}}@media(max-width:540px){.links-grid{grid-template-columns:1fr}.official-header{padding:16px}.hero-section{display:none}}
+@media(prefers-reduced-motion:reduce){.ticker-move{animation:none!important;padding-left:0;white-space:normal}}
+
+
+/* Final screenshot palette and formal government directory */
+:root{--brand-magenta:#162e64;--brand-magenta-light:#162e64;--brand-blue:#162e64;--brand-gold:#e29133;--bg-light:#f2f2f2;--text-main:#162e64;--text-muted:#505050;--gov-blue:#162e64;--gov-light-blue:#162e64;--container-xl:1500px}
+body{background:#f2f2f2;color:#222;font-size:16px;line-height:1.55}
+.official-header{background:#fff;border-top:6px solid #e29133;border-bottom:5px solid #1a743e;padding:24px 4%;color:#162e64}
+.header-center h1{color:#162e64;-webkit-text-fill-color:#162e64;font-weight:700}.header-center h2,.header-center h3,.profile-name{color:#162e64}.stat-pill{background:#f2f2f2;color:#162e64}.stat-pill i,.lang-container{color:#162e64}.lang-toggle{border-color:#162e64}.toggle-knob{background:#162e64}
+.main-nav{background:#162e64;border:0}.nav-menu>li>a,.nav-menu>li>button{font-size:.86rem;padding:14px 11px}.nav-menu>li>a:hover,.nav-menu>li>button:hover{background:#fff;color:#162e64;border-bottom-color:#e29133}.dropdown{border-top:4px solid #e29133}.dropdown li a:hover{background:#f2f2f2;color:#162e64}
+.ticker-label,.ann-label{background:#162e64;color:#fff}.ticker-new-pill{background:#e29133;color:#162e64}.ticker-item{color:#162e64}.news-ticker-container{border-bottom:2px solid #e29133}.announcement-box{border-left:4px solid #1a743e;background:#fff}.hero-caption{background:#162e64;border-left:4px solid #e29133}.hero-slider{height:180px}
+.grid-header{border:1px solid #d0d0d0;border-left:5px solid #1a743e;border-bottom:1px solid #d0d0d0;background:#fff;padding:20px}.grid-header h2{font-size:1.5rem!important}.grid-header h2::before{display:none}.grid-header h2{padding-left:0}.directory-subtitle{margin-left:0}.search-bar input{border:1px solid #999;background:#fff;font-size:1rem}.search-bar input:focus{border-color:#162e64}
+.links-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}.card,.card.card-new{border:1px solid #d0d0d0;border-radius:4px;background:#fff;box-shadow:0 2px 4px #0000000a}.card h3,.card.card-new h3{background:#162e64;color:#fff;border-bottom:3px solid #e29133;min-height:62px;padding:14px;font-size:1rem;font-weight:700}.card h3 i{color:#fff;font-size:1.15rem}.card.card-new h3{border-bottom-color:#1a743e}.card ul{padding:7px 15px 13px}.card ul li{font-size:.94rem;padding:9px 0;border-bottom:1px solid #e5e5e5;line-height:1.45}.card ul li::before{color:#1a743e;font-weight:bold}.card ul li a{color:#162e64}.card ul li a:hover{color:#1a743e;text-decoration:underline}.card h4{background:#f2f2f2;color:#162e64}.card:hover{box-shadow:0 3px 9px #00000014}.card:target{outline:3px solid #1a743e}.gov-footer{background:#162e64;border-top:5px solid #e29133}.footer-links h4{border-left-color:#e29133}.footer-brand h3,.footer-links h4{color:#fff}.footer-bottom a{color:#fff}.whatsapp-feedback{background:#1a743e}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e29133;outline-offset:2px}
+@media(max-width:1150px){.links-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.official-header{grid-template-columns:1fr}}@media(max-width:540px){.links-grid{grid-template-columns:1fr}.grid-header{padding:14px}.hero-section{display:none}}
+
+
+/* Compact five-column desktop layout */
+html {font-size:14px;}
+body {font-size:13px;line-height:1.45;}
+.main-content {max-width:1600px;padding:0 20px 36px;}
+.links-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;}
+.card h3,.card.card-new h3 {font-size:.86rem;min-height:46px;padding:9px 10px;gap:7px;}
+.card h3 i {font-size:1rem;}
+.card ul {padding:5px 10px 8px;}
+.card ul li {font-size:.86rem;line-height:1.4;padding:5px 0;gap:6px;}
+.card h4 {font-size:.8rem;padding:6px 10px;}
+.grid-header {padding:12px 15px;margin-bottom:14px;}
+.grid-header h2 {font-size:1.2rem!important;}
+.directory-subtitle {font-size:.8rem;}
+.search-bar input {font-size:.86rem;padding:8px 34px 8px 12px;}
+.search-bar i {top:9px;}
+.header-center h1 {font-size:clamp(1.2rem,1.7vw,1.65rem);}
+.nav-menu>li>a,.nav-menu>li>button {font-size:.8rem;padding:10px 9px;}
+@media(max-width:1100px){.links-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:900px){.links-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:700px){.links-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){.links-grid{grid-template-columns:1fr;}.main-content{padding:0 12px 24px;}}
+
+</style>
 </head>
 <body id="mainBody">
 
@@ -991,7 +1059,7 @@
         </div>
         <div class="lang-container">
             <span style="font-size: 0.65rem; font-weight: 700;" id="langLabel">ENGLISH</span>
-            <div class="lang-toggle" onclick="toggleLanguage()"><div class="toggle-knob"></div></div>
+            <button type="button" class="lang-toggle" aria-label="Switch English or Kannada" onclick="toggleLanguage()"><span class="toggle-knob"></span></button>
         </div>
     </header>
 
@@ -1062,9 +1130,9 @@
     <!-- MAIN CONTENT CARDS -->
     <main class="main-content">
         <div class="grid-header">
-            <h2 style="font-size:1.15rem;color:var(--brand-magenta)" data-en="QUICK SERVICE LINKS" data-kn="ತ್ವರಿತ ಸೇವಾ ಕೊಂಡಿಗಳು">QUICK SERVICE LINKS</h2>
+            <div><h2 style="font-size:1.15rem;color:var(--brand-magenta)" data-en="Project &amp; Service Directory" data-kn="ಯೋಜನೆ ಮತ್ತು ಸೇವೆಗಳ ಪಟ್ಟಿ">Project &amp; Service Directory</h2><p class="directory-subtitle" data-en="Access departmental applications, reports and training resources" data-kn="ಇಲಾಖೆಯ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು, ವರದಿಗಳು ಮತ್ತು ತರಬೇತಿ ಸಂಪನ್ಮೂಲಗಳು">Access departmental applications, reports and training resources</p></div>
             <div class="search-bar">
-                <input type="text" id="siteSearch" placeholder="Search for a service..." data-en="Search for a service..." data-kn="ಸೇವೆಯನ್ನು ಹುಡುಕಿ..." onkeyup="filterServices()">
+                <input type="text" id="siteSearch" placeholder="Search for a service..." data-en="Search for a service..." data-kn="ಸೇವೆಯನ್ನು ಹುಡುಕಿ..." oninput="filterServices()" aria-label="Search services">
                 <i class="bi bi-search"></i>
             </div>
         </div>
@@ -1433,18 +1501,6 @@
     </footer>
 
     <script>
-        // ========== ADVANCED SECURITY: Prevent right-click, view-source, devtools ==========
-        document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
-                (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S'))) {
-                e.preventDefault();
-                return false;
-            }
-        });
-        document.body.style.webkitTouchCallout = 'none';
-
         // ========== LANGUAGE TOGGLE ==========
         let isKannada = false;
 
@@ -1452,6 +1508,7 @@
             isKannada = !isKannada;
             const body = document.getElementById('mainBody');
             const langLabel = document.getElementById('langLabel');
+            document.documentElement.lang = isKannada ? 'kn' : 'en';
             if (isKannada) {
                 body.classList.add('kannada');
                 langLabel.innerText = "ಕನ್ನಡ";
@@ -1545,14 +1602,14 @@
                 isKannada = true;
                 document.getElementById('mainBody').classList.add('kannada');
                 document.getElementById('langLabel').innerText = "ಕನ್ನಡ";
-                document.querySelector('.toggle-knob').style.left = "23px";
+                
                 updateText('kn');
             } else {
                 // Default English
                 isKannada = false;
                 document.getElementById('mainBody').classList.remove('kannada');
                 document.getElementById('langLabel').innerText = "ENGLISH";
-                document.querySelector('.toggle-knob').style.left = "3px";
+                
                 updateText('en');
             }
             const lang = isKannada ? 'kn' : 'en';
@@ -1572,7 +1629,7 @@
                 link.style.color = 'var(--brand-gold)'; } });
         document.querySelectorAll('.card').forEach(card => { card.addEventListener('mouseenter', function() { this
                     .style.borderTopColor = 'var(--brand-magenta-light)'; });
-            card.addEventListener('mouseleave', function() { this.style.borderTopColor = 'var(--brand-magenta)'; }); });
+            card.addEventListener('mouseleave', function() { this.style.borderTopColor = '#cbd3dc'; }); });
 
     </script>
 </body>
