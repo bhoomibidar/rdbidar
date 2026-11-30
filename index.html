@@ -1019,12 +1019,52 @@ body {font-size:13px;line-height:1.45;}
 @media(max-width:700px){.links-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:480px){.links-grid{grid-template-columns:1fr;}.main-content{padding:0 12px 24px;}}
 
+
+/* Premium curved government header – November 2026 */
+.official-header {
+    isolation:isolate; overflow:hidden; position:relative;
+    background:linear-gradient(115deg,#edf3fa 0%,#fff 34%,#fff 66%,#edf3fa 100%);
+    border-top:4px solid #dca04b; border-bottom:4px solid #1a743e;
+    padding:26px 4% 38px; gap:22px;
+}
+.official-header::before,.official-header::after {
+    content:""; display:block; position:absolute; pointer-events:none;
+    z-index:-1; width:48%; height:240px; border-radius:50%;
+    background:transparent; animation:none;
+}
+.official-header::before {top:auto; right:auto; bottom:-190px; left:-7%; border:2px solid #dca04b; box-shadow:0 -12px 0 #162e640d,0 -24px 0 #162e6409,0 -36px 0 #162e6406;}
+.official-header::after {top:-192px; right:-7%; border:2px solid #dca04b; box-shadow:0 12px 0 #162e640d,0 24px 0 #162e6409,0 36px 0 #162e6406;}
+.official-header .header-wave {position:absolute; bottom:0; left:0; width:100%; height:32px; pointer-events:none; z-index:-1;}
+.official-header .profile-side {background:#ffffffd9; border:1px solid #dce4ef; border-radius:16px; padding:14px; box-shadow:0 5px 20px #162e640c; width:fit-content; max-width:100%;}
+.official-header .profile-side.right {justify-self:end;}
+.official-header .gov-photo {width:78px;height:88px;border-radius:10px;border:2px solid #fff;outline:1px solid #dca04b;box-shadow:0 3px 10px #162e6420;}
+.official-header .profile-name {font-size:1rem; font-weight:700;}
+.official-header .profile-desig {margin-top:4px;}
+.official-header .emblem-badge {background:#fff;border:1px solid #e5d2a9;border-radius:50%;width:82px;height:82px;box-shadow:0 0 0 5px #e8c77b24,0 4px 12px #162e6412;}
+.official-header .header-center h1 {font-size:clamp(1.25rem,2vw,2rem);line-height:1.25;margin:7px 0;letter-spacing:-.35px;}
+.official-header .header-center h2 {letter-spacing:1.6px;font-size:.72rem;}
+.official-header .title-divider {display:flex;width:180px;margin:3px auto 7px;}
+.official-header .title-divider .line {background:linear-gradient(90deg,transparent,#c38a35,transparent);}
+.official-header .title-divider i {color:#b47b27;}
+.official-header .stat-pill {border-radius:20px;background:#fff;border:1px solid #d8e2ee;padding:6px 12px;box-shadow:0 2px 5px #162e6408;}
+.official-header .lang-container {z-index:2;}
+.main-nav {background:linear-gradient(100deg,#14274f,#243b73,#14274f);box-shadow:0 3px 12px #162e6422;}
+.nav-menu>li>a.circulars-link {background:#e9b65f;color:#172b50;border-radius:6px;margin:4px 5px;padding:6px 12px;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px;}
+.nav-menu>li>a.circulars-link:hover {background:#fff0d1;color:#162e64;border-bottom-color:#dca04b;}
+@media(max-width:900px){.official-header{padding:18px 16px 32px;gap:14px;}.official-header .profile-side,.official-header .profile-side.right{justify-self:center;}.official-header .header-center{grid-row:1;}.official-header .lang-container{grid-column:1;}.official-header .header-wave{height:22px;}}
+@media(max-width:540px){.official-header .gov-photo{width:58px;height:66px;}.official-header .profile-side{padding:10px;}.official-header .stat-pill{padding:5px 8px;}.official-header .header-center h1{font-size:1.35rem;}}
+
 </style>
 </head>
 <body id="mainBody">
 
     <!-- HEADER (COMPACTED) -->
     <header class="official-header">
+        <svg class="header-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 12 Q360 75 720 32 T1440 12 V60 H0Z" fill="#162e64" opacity=".07"/>
+            <path d="M0 24 Q360 82 720 40 T1440 24" fill="none" stroke="#dca04b" stroke-width="2"/>
+            <path d="M0 39 Q360 90 720 49 T1440 39 V60 H0Z" fill="#162e64" opacity=".10"/>
+        </svg>
         <div class="profile-side">
             <img src="assets/img/shilpa.jpg" alt="DC" class="gov-photo">
             <div>
@@ -1112,6 +1152,7 @@ body {font-size:13px;line-height:1.45;}
                 <li><a href="web.html" target="_blank" data-en="Bhoomi IP" data-kn="ಭೂಮಿ ಐಪಿ">Bhoomi IP</a></li>
                 <li><a href="https://bidarcls.onrender.com/" target="_blank" data-en="BHOOMI CLS " data-kn="ಭೂಮಿ">BHOOMI CLS </a></li>
                 <li><a href="https://bhoomibidar.github.io/forest/" target="_blank" data-en="Deemed Forest " data-kn="ಭೂಮಿ">Deemed Forest </a></li>
+                <li><a class="circulars-link" href="https://drive.google.com/file/d/1QjRd9TBNam0KOOHAK4H6nhkZ0AFCopY6/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i><span data-en="Circulars" data-kn="ಸುತ್ತೋಲೆಗಳು">Circulars</span></a></li>
                 <li><a href="Officers.html" target="_blank" data-en="Contact Us" data-kn="ಸಂಪರ್ಕಿಸಿ">Contact Us</a></li>
             </ul>
         </div>
